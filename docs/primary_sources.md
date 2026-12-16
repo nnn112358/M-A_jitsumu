@@ -2,9 +2,8 @@
 
 調査日: 2026-12-16
 
-> 注: この調査環境からは meti.go.jp / chusho.meti.go.jp を直接取得できなかった（403）ため、
-> 政府サイトの資料はリンクの所在のみ確認し、本文は検索結果の抜粋・二次報道で裏付けている。
-> 試験情報の詳細（下記「試験情報」）はプロメトリック社の試験ページ本文で確認した。
+> 注: 調査の最初は meti.go.jp / chusho.meti.go.jp を取得できず（403）、検索結果と報道で裏付けていた。
+> その後取得できるようになったため、受検案内・出題科目詳細・検討会資料は原本PDFで確認した（Markdown版は `sources/exam/`）。
 > 申込前には必ず中小企業庁の公式ページ・受検案内PDFで最新情報を確認すること。
 
 ---
@@ -37,13 +36,23 @@
 
 ページの注意書き（引用）:「本検定試験の合格は、既存の業法に基づく独占業務の実施を可能とするものではない」
 
-### 出題構成など（公表資料を引用した報道で確認）
+### 出題構成など（中小企業庁 公式ページ・受検案内で確認）
 
-- 形式: 多肢選択式（四肢択一）、CBT、全国約170会場、60問程度
-- 科目と問題数: 10月公表では M&A実務 22問程度／財務・税務 13問程度／法務 10問程度／倫理・行動規範 15問程度。受検案内では 23／13／10／14 とする報道あり。
-  （出典: [J-Net21 2026-11-12](https://j-net21.smrj.go.jp/news/bt5puv0000011dwh.html)、[J-Net21 2026-12-02](https://j-net21.smrj.go.jp/news/bt5puv0000013gmk.html)）
-- 科目別の最低基準: 倫理・行動規範は正答率70%未満、その他3科目は50%未満で不合格（受検案内に基づく報道。原文で要確認）
+- 形式: 多肢選択式（四肢択一）、CBT、全国約170会場、全60問
+- 科目と問題数: M&A実務 23問（うち3問は中小M&A市場動向／中小企業政策関連）／財務・税務 13問（うち税務3問）／法務 10問／倫理・行動規範 14問
+  （10月の発表時点では 22／13／10／15問「程度」とされていた）
+- 合格基準: 総得点の70～80%程度の得点率を想定。ただし「M&A実務」「財務・税務」「法務」のいずれかで正答率50%未満、または「倫理・行動規範」で正答率70%未満なら不合格。
+- 禁忌肢: 「倫理・行動規範」に禁忌肢があり、一定数以上選ぶと不合格。
+- 法令・制度の基準日: 令和8年3月末日
 - 合格発表: 2027年3月中旬以降
+- 例題（公式サンプル問題）: [sample_questions.md](sample_questions.md)
+
+| 資料 | Markdown | 原本PDF |
+|---|---|---|
+| 受検案内 | [sources/exam/guide.md](sources/exam/guide.md) | https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken/guide.pdf |
+| 受検案内別紙 出題科目詳細 | [sources/exam/kamoku.md](sources/exam/kamoku.md) | https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken/kamoku.pdf |
+| 試験委員及び作問者（2026-12-04） | [sources/exam/member.md](sources/exam/member.md) | https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken/member.pdf |
+| 第4回検討会 資料2（サンプル問題を含む） | [sources/exam/kentokai4_002.md](sources/exam/kentokai4_002.md) | https://www.chusho.meti.go.jp/koukai/kenkyukai/ma_shijou/004/002.pdf |
 
 ---
 
@@ -157,6 +166,5 @@
 
 ## 6. 未確認事項（公式原文で確認が必要）
 
-- 受検案内PDFの原文（科目別問題数が 22/13/10/15 か 23/13/10/14 か、合格基準の正式な文言）
 - 合格後の登録・更新制度が確定しているか
 - 中小M&Aガイドラインに第3版より新しい改訂があるか（今回の検索では見つからなかった）
