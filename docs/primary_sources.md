@@ -67,7 +67,30 @@
 | 資格に関する調査事業 報告書（令和6年度） | [sources/shikaku_chosa_report_r6.md](sources/shikaku_chosa_report_r6.md) | https://www.meti.go.jp/meti_lib/report/2024FY/000259.pdf |
 | 中小PMIガイドライン | [sources/pmi_guideline.md](sources/pmi_guideline.md) | https://www.chusho.meti.go.jp/zaimu/shoukei/download/pmi_guideline.pdf |
 
-注: 自動変換のため、図は入っておらず、スライド形式の表は崩れていることがあります。正確な確認には原本PDFを使ってください。
+#### 中小M&Aガイドライン（第3版）関連資料（`sources/guideline_v3/`）
+
+| 資料 | Markdown | 原本PDF |
+|---|---|---|
+| 概要資料 | [ma_guideline_v3_overview.md](sources/guideline_v3/ma_guideline_v3_overview.md) | https://www.meti.go.jp/files/900016273.pdf |
+| 第3版に関するQ＆A | [ma_guideline_v3_qa.md](sources/guideline_v3/ma_guideline_v3_qa.md) | https://www.meti.go.jp/files/900016282.pdf |
+| 参考資料1 中小M&Aの主な手法と特徴 | [ref01_shuho_tokucho.md](sources/guideline_v3/ref01_shuho_tokucho.md) | https://www.meti.go.jp/files/900016254.pdf |
+| 参考資料2 中小M&Aの譲渡額の算定方法 | [ref02_jotogaku_santei.md](sources/guideline_v3/ref02_jotogaku_santei.md) | https://www.meti.go.jp/files/900016261.pdf |
+| 参考資料3 事業承継・引継ぎ支援センター連絡先一覧 | [ref03_center_renrakusaki.md](sources/guideline_v3/ref03_center_renrakusaki.md) | https://www.meti.go.jp/files/900016262.pdf |
+| 参考資料4 中小M&Aの事例 | [ref04_jirei.md](sources/guideline_v3/ref04_jirei.md) | https://www.meti.go.jp/files/900016263.pdf |
+| 参考資料5 日本政策金融公庫「事業承継マッチング支援」 | [ref05_jfc_matching.md](sources/guideline_v3/ref05_jfc_matching.md) | https://www.meti.go.jp/files/900016264.pdf |
+| 参考資料6 仲介契約・FA契約締結時のチェックリスト | [ref06_keiyaku_checklist.md](sources/guideline_v3/ref06_keiyaku_checklist.md) | https://www.meti.go.jp/files/900016265.pdf |
+| 参考資料7 各種契約書サンプル（2025年12月15日時点版） | [ref07_keiyakusho_sample.md](sources/guideline_v3/ref07_keiyakusho_sample.md) | https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline/reference/007_01.pdf |
+| 参考資料8 円滑な廃業を支援する施策 | [ref08_haigyo_shien.md](sources/guideline_v3/ref08_haigyo_shien.md) | https://www.meti.go.jp/files/900016270.pdf |
+| 参考資料9 各種サポートツール一覧 | [ref09_support_tools.md](sources/guideline_v3/ref09_support_tools.md) | https://www.meti.go.jp/files/900016271.pdf |
+| 参考資料10 日本税理士会連合会「担い手探しナビ」 | [ref10_zeirishi_navi.md](sources/guideline_v3/ref10_zeirishi_navi.md) | https://www.meti.go.jp/files/900016255.pdf |
+| 参考資料11 重要事項説明書サンプル | [ref11_juyo_jiko_setsumei.md](sources/guideline_v3/ref11_juyo_jiko_setsumei.md) | https://www.meti.go.jp/files/900016256.pdf |
+| 参考資料12 最終契約におけるリスク事項についての説明書サンプル | [ref12_risk_setsumei.md](sources/guideline_v3/ref12_risk_setsumei.md) | https://www.meti.go.jp/files/900016259.pdf |
+| 参考資料13 中小M&A時の経営者保証の取扱いについて | [ref13_keieisha_hosho.md](sources/guideline_v3/ref13_keieisha_hosho.md) | https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline/reference/013.pdf |
+| 不適切な譲り受け側に係る情報共有の仕組みについて | [futekisetsu_joho_kyoyu.md](sources/guideline_v3/futekisetsu_joho_kyoyu.md) | https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline/ver03_s01.pdf |
+
+変換していないもの: 見え消し版（本文・参考資料7・11）と「参考資料（全体）」は、上の資料と中身が重なるため変換していません。
+
+注: 自動変換のため、図は入っておらず、スライド形式の表は崩れていることがあります。正確な確認には原本PDFを使ってください。概要資料の画像だけのページ9枚と参考資料3の1ページ目は、画像を見て書き起こしています。
 
 ---
 
