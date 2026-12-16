@@ -58,6 +58,17 @@
 | 中小PMIガイドライン（2022年3月） | 中小企業庁 | https://www.chusho.meti.go.jp/zaimu/shoukei/download/pmi_guideline.pdf |
 | 事業承継・M&A関連ページ（事業承継ガイドライン、中小M&Aハンドブック等） | 中小企業庁 | https://www.chusho.meti.go.jp/zaimu/shoukei/ |
 
+### Markdown版（PDFから自動変換、2026-12-16取得）
+
+| 資料 | Markdown | 原本PDF |
+|---|---|---|
+| 中小M&Aガイドライン（第3版）本文 | [sources/ma_guideline_v3.md](sources/ma_guideline_v3.md) | https://www.meti.go.jp/files/900016275.pdf |
+| 使命、倫理・行動規範、知識スキルマップ | [sources/skills_map.md](sources/skills_map.md) | https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline/skills-map.pdf |
+| 資格に関する調査事業 報告書（令和6年度） | [sources/shikaku_chosa_report_r6.md](sources/shikaku_chosa_report_r6.md) | https://www.meti.go.jp/meti_lib/report/2024FY/000259.pdf |
+| 中小PMIガイドライン | [sources/pmi_guideline.md](sources/pmi_guideline.md) | https://www.chusho.meti.go.jp/zaimu/shoukei/download/pmi_guideline.pdf |
+
+注: 自動変換のため、図は入っておらず、スライド形式の表は崩れていることがあります。正確な確認には原本PDFを使ってください。
+
 ---
 
 ## 3. 制度設計の経緯（検討会資料）
