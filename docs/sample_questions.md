@@ -185,3 +185,10 @@ FCF ＝ 営業利益 ×（1 − 実効税率）＋ 減価償却費 − 運転資
 - [想定問題集 全300問（Kindle）](https://www.amazon.co.jp/dp/B0HQ4YLJZG)
 
 公式サンプル問題の難しさや問い方（事例形式、「全て選べ」形式、計算問題、禁忌肢）を基準にして、民間の問題を選ぶのがよいでしょう。
+
+---
+
+## 練習問題（HTML）
+
+出題科目詳細の項目に沿って作った非公式の練習問題60問（本番と同じ科目配分）を、[practice/index.html](practice/index.html) に置いています。ブラウザで開くだけで使えます（模擬試験120分・科目別演習・ランダム10問・間違えた問題の解き直し）。
+問題の元データは `practice/questions.js`、画面は `practice/template.html` で、`python3 docs/practice/build.py` を実行すると `index.html` を作り直せます。

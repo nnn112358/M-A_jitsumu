@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中小企業M&amp;A実務能力・倫理検定試験 練習問題（非公式）</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea;
+  --accent:#1f5fbf; --accent-weak:#e8f0fc;
+  --ok:#1b7f4b; --ok-weak:#e6f5ec; --ng:#b3261e; --ng-weak:#fbeaea; --warn:#8a5a00; --warn-weak:#fff4dc;
+  --jitsumu:#1f5fbf; --zaimu:#0f7d74; --homu:#7a4cc2; --rinri:#b5461c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;line-height:1.75;font-size:16px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+header h1{font-size:16px;margin:0;font-weight:700;cursor:pointer}
+header .meta{font-size:13px;color:var(--muted);display:flex;gap:16px;align-items:center}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.timer.low{color:var(--ng)}
+main{padding:28px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:16px}
+h2{font-size:22px;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 10px}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:14px}
+.note{background:var(--warn-weak);border:1px solid #f0d9a6;color:#5c4100;border-radius:10px;padding:12px 16px;font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mode{display:block;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;font:inherit;color:inherit}
+.mode:hover,.mode:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-weak)}
+.mode strong{display:block;font-size:17px;margin-bottom:4px}
+.mode span{font-size:14px;color:var(--muted)}
+.subjects{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+.chip.jitsumu{background:var(--jitsumu)}.chip.zaimu{background:var(--zaimu)}.chip.homu{background:var(--homu)}.chip.rinri{background:var(--rinri)}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:10px 20px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.ghost{background:var(--card);color:var(--accent)}
+.btn.small{padding:6px 14px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.row.between{justify-content:space-between}
+.progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0 18px}
+.progress>div{height:100%;background:var(--accent);transition:width .2s}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qhead .topic{font-size:13px;color:var(--muted)}
+.qtext{font-size:17px;white-space:pre-wrap;margin-bottom:18px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;line-height:1.65}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice .no{flex:0 0 auto;font-weight:700;color:var(--muted)}
+.choice.selected{border-color:var(--accent);background:var(--accent-weak)}
+.choice.correct{border-color:var(--ok);background:var(--ok-weak)}
+.choice.wrong{border-color:var(--ng);background:var(--ng-weak)}
+.choice:disabled{cursor:default}
+.tag{font-size:12px;font-weight:700;margin-left:auto;flex:0 0 auto;padding:1px 8px;border-radius:6px}
+.tag.ok{color:var(--ok);background:#fff;border:1px solid var(--ok)}
+.tag.kinki{color:#fff;background:var(--ng)}
+.result{border-radius:10px;padding:14px 16px;margin-top:16px}
+.result.ok{background:var(--ok-weak);border:1px solid #b9e0c8}
+.result.ng{background:var(--ng-weak);border:1px solid #f0c4c1}
+.result h4{margin:0 0 6px;font-size:16px}
+.ref{font-size:13px;color:var(--muted);margin-top:8px}
+.nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:12px}
+.nav-grid button{font:inherit;font-size:13px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
+.nav-grid button.answered{background:var(--accent-weak);border-color:#b8cdf0}
+.nav-grid button.current{outline:2px solid var(--accent);outline-offset:1px}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score .big{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.verdict{display:inline-block;font-weight:800;padding:4px 14px;border-radius:999px}
+.verdict.pass{background:var(--ok-weak);color:var(--ok)}
+.verdict.fail{background:var(--ng-weak);color:var(--ng)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.bar{position:relative;height:10px;background:var(--line);border-radius:999px;min-width:120px}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--accent)}
+.bar>b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.pill{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;white-space:nowrap}
+.pill.ok{background:var(--ok-weak);color:var(--ok)}
+.pill.ng{background:var(--ng-weak);color:var(--ng)}
+details.review{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:var(--card)}
+details.review summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none}
+details.review summary::-webkit-details-marker{display:none}
+details.review .body{margin-top:10px;font-size:15px}
+.mark{font-weight:800;width:1.5em;text-align:center}
+.mark.ok{color:var(--ok)}.mark.ng{color:var(--ng)}
+.small{font-size:14px}
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+footer a{color:var(--muted)}
+@media (max-width:560px){.card{padding:18px}.score .big{font-size:36px}header .meta .hide-sm{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="home-link" title="トップに戻る">中小M&amp;A検定 練習問題（非公式）</h1>
+  <div class="meta"><span id="meta-progress"></span><span id="meta-timer" class="timer"></span></div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">
+  非公式の練習問題です。中小企業庁・検定試験事務局（銀行研修社）とは関係ありません。問題は「令和8年度 受検案内別紙 出題科目詳細」の項目に沿って作成し、解説は中小M&Aガイドライン（第3版）や法令をもとにしています。本番の出題内容を示すものではありません。法令・制度は令和8年3月末日時点を想定しています。
+</div></footer>
+
+<script>
+/*__QUESTIONS__*/
+</script>
+<script>
+(function(){
+const Q = window.QUESTIONS.map((q,i)=>Object.assign({id:i},q));
+const SUBJ = {
+  jitsumu:{name:"M&A実務",min:50},
+  zaimu:{name:"財務・税務",min:50},
+  homu:{name:"法務",min:50},
+  rinri:{name:"倫理・行動規範",min:70}
+};
+const ORDER = ["jitsumu","zaimu","homu","rinri"];
+const NO = ["①","②","③","④"];
+const PASS_TOTAL = 70; // 合格基準は総得点の70〜80%程度を想定。ここでは下限の70%を目安にする
+const WRONG_KEY = "ma-kentei-practice-wrong";
+const app = document.getElementById("app");
+const metaProgress = document.getElementById("meta-progress");
+const metaTimer = document.getElementById("meta-timer");
+let state = null, timerId = null;
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function chip(s){return `<span class="chip ${s}">${SUBJ[s].name}</span>`}
+function loadWrong(){try{return new Set(JSON.parse(localStorage.getItem(WRONG_KEY)||"[]"))}catch(e){return new Set()}}
+function saveWrong(set){try{localStorage.setItem(WRONG_KEY,JSON.stringify([...set]))}catch(e){}}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}metaTimer.textContent="";metaTimer.className="timer"}
+function setMeta(t){metaProgress.textContent=t||""}
+
+// 出題用に選択肢を並べ替えた問題を作る
+function prepare(list){
+  return list.map(q=>{
+    const order = shuffle([0,1,2,3]);
+    return {q, order, picked:null, checked:false};
+  });
+}
+
+// ───────── トップ画面 ─────────
+function home(){
+  stopTimer(); setMeta(""); state=null;
+  const wrong = loadWrong();
+  const counts = ORDER.map(s=>`${chip(s)} <span class="muted">${Q.filter(q=>q.s===s).length}問</span>`).join(" ");
+  app.innerHTML = `
+  <div class="card">
+    <h2>練習問題</h2>
+    <p>中小企業M&amp;A実務能力・倫理検定試験の「出題科目詳細」の項目に沿って作った、四肢択一の練習問題です（全${Q.length}問）。</p>
+    <div class="subjects">${counts}</div>
+    <p class="note" style="margin-top:16px">非公式の問題です。本番と同じく、M&amp;A実務・財務・税務・法務は正答率50%、倫理・行動規範は正答率70%を下回ると不合格になる前提で判定します。倫理・行動規範の一部の問題には禁忌肢（選んではいけない選択肢）を設定しています。</p>
+  </div>
+  <div class="modes">
+    <button class="mode" data-mode="mock"><strong>模擬試験</strong><span>全${Q.length}問・120分。最後にまとめて採点し、科目別の基準で判定します。</span></button>
+    <button class="mode" data-mode="random"><strong>ランダム10問</strong><span>1問ずつ答え合わせと解説を確認します。</span></button>
+    ${ORDER.map(s=>`<button class="mode" data-mode="subject" data-subj="${s}"><strong>${SUBJ[s].name}</strong><span>${Q.filter(q=>q.s===s).length}問を1問ずつ解きます。</span></button>`).join("")}
+    <button class="mode" data-mode="wrong" ${wrong.size?"":"disabled"}><strong>間違えた問題</strong><span>${wrong.size?`前回までに間違えた${wrong.size}問を解き直します。`:"まだありません。"}</span></button>
+  </div>`;
+  app.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{
+    const m=b.dataset.mode;
+    if(m==="mock") start("mock", shuffle(Q));
+    else if(m==="random") start("practice", shuffle(Q).slice(0,10), "ランダム10問");
+    else if(m==="subject") start("practice", shuffle(Q.filter(q=>q.s===b.dataset.subj)), SUBJ[b.dataset.subj].name);
+    else if(m==="wrong"){const w=loadWrong(); start("practice", shuffle(Q.filter(q=>w.has(q.id))), "間違えた問題");}
+  }));
+  window.scrollTo(0,0);
+}
+
+function start(mode, list, label){
+  stopTimer();
+  state = {mode, label: label || "模擬試験", items: prepare(list), i:0};
+  if(mode==="mock"){
+    state.deadline = Date.now() + 120*60*1000;
+    tick(); timerId = setInterval(tick, 1000);
+  }
+  render();
+}
+
+function tick(){
+  const left = Math.max(0, state.deadline - Date.now());
+  const m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
+  metaTimer.textContent = `残り ${m}:${String(s).padStart(2,"0")}`;
+  metaTimer.className = "timer" + (left < 10*60*1000 ? " low" : "");
+  if(left<=0){ stopTimer(); finish(true); }
+}
+
+// ───────── 問題画面 ─────────
+function render(){
+  const st = state, it = st.items[st.i], q = it.q, n = st.items.length;
+  const answered = st.items.filter(x=>x.picked!==null).length;
+  setMeta(`${st.label}　${st.i+1} / ${n}`);
+  const showAns = st.mode==="practice" && it.checked;
+  const choices = it.order.map((orig,pos)=>{
+    let cls="choice", tag="";
+    if(showAns){
+      if(orig===q.a){cls+=" correct"; tag='<span class="tag ok">正答</span>';}
+      else if(orig===it.picked) cls+=" wrong";
+      if(q.k===orig) tag='<span class="tag kinki">禁忌肢</span>';
+    } else if(orig===it.picked) cls+=" selected";
+    return `<button class="${cls}" data-orig="${orig}" ${showAns?"disabled":""} aria-pressed="${orig===it.picked}"><span class="no">${NO[pos]}</span><span>${esc(q.c[orig])}</span>${tag}</button>`;
+  }).join("");
+
+  let feedback = "";
+  if(showAns){
+    const ok = it.picked===q.a, kinki = q.k!==undefined && it.picked===q.k;
+    const correctPos = it.order.indexOf(q.a);
+    feedback = `<div class="result ${ok?"ok":"ng"}">
+      <h4>${ok?"正解":"不正解"}　<span class="small">正答は ${NO[correctPos]}</span>${kinki?'　<span class="pill ng">禁忌肢を選択</span>':""}</h4>
+      <div>${esc(q.e)}</div>
+      <div class="ref">根拠: ${esc(q.r)}</div>
+    </div>`;
+  }
+
+  let actions;
+  if(st.mode==="practice"){
+    actions = it.checked
+      ? `<div class="row end"><button class="btn" id="next">${st.i===n-1?"結果を見る":"次の問題"}</button></div>`
+      : `<div class="row end"><button class="btn" id="check" ${it.picked===null?"disabled":""}>解答する</button></div>`;
+  } else {
+    actions = `<div class="row between">
+      <button class="btn ghost" id="prev" ${st.i===0?"disabled":""}>前へ</button>
+      <span class="muted">解答済み ${answered} / ${n}</span>
+      ${st.i===n-1?`<button class="btn" id="end">採点する</button>`:`<button class="btn" id="next">次へ</button>`}
+    </div>
+    <div class="nav-grid" aria-label="問題一覧">${st.items.map((x,k)=>`<button data-go="${k}" class="${x.picked!==null?"answered":""} ${k===st.i?"current":""}">${k+1}</button>`).join("")}</div>
+    <div class="row end" style="margin-top:12px"><button class="btn ghost small" id="end2">解答を終了して採点</button></div>`;
+  }
+
+  app.innerHTML = `
+  <div class="progress"><div style="width:${(st.mode==="mock"?answered:st.i+(it.checked?1:0))/n*100}%"></div></div>
+  <div class="card">
+    <div class="qhead">${chip(q.s)}<span class="topic">${esc(q.t)}</span></div>
+    <div class="qtext">問${st.i+1}　${esc(q.q)}</div>
+    <div class="choices">${choices}</div>
+    ${feedback}
+  </div>
+  ${actions}`;
+
+  app.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{
+    if(st.mode==="practice" && it.checked) return;
+    it.picked = Number(b.dataset.orig); render();
+  }));
+  const on=(id,f)=>{const el=document.getElementById(id); if(el) el.addEventListener("click",f)};
+  on("check",()=>{it.checked=true; render();});
+  on("next",()=>{ if(st.i===n-1){finish();} else {st.i++; render(); window.scrollTo(0,0);} });
+  on("prev",()=>{st.i--; render(); window.scrollTo(0,0);});
+  const askEnd=()=>{ const left=n-answered; if(left===0 || confirm(`未解答が${left}問あります。採点しますか？`)) finish(); };
+  on("end",askEnd); on("end2",askEnd);
+  app.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{st.i=Number(b.dataset.go); render(); window.scrollTo(0,0);}));
+}
+
+// ───────── 結果画面 ─────────
+function finish(timeUp){
+  stopTimer();
+  const st = state, items = st.items;
+  const wrong = loadWrong();
+  items.forEach(x=>{ if(x.picked===x.q.a) wrong.delete(x.q.id); else wrong.add(x.q.id); });
+  saveWrong(wrong);
+
+  const total = items.length, correct = items.filter(x=>x.picked===x.q.a).length;
+  const pct = total ? Math.round(correct/total*1000)/10 : 0;
+  const kinkiHits = items.filter(x=>x.q.k!==undefined && x.picked===x.q.k).length;
+  const rows = ORDER.filter(s=>items.some(x=>x.q.s===s)).map(s=>{
+    const xs = items.filter(x=>x.q.s===s), c = xs.filter(x=>x.picked===x.q.a).length;
+    const p = Math.round(c/xs.length*1000)/10, ok = p>=SUBJ[s].min;
+    return {s, n:xs.length, c, p, ok};
+  });
+  const allMin = rows.every(r=>r.ok);
+  const pass = pct>=PASS_TOTAL && allMin && kinkiHits===0;
+  const isMock = st.mode==="mock";
+  setMeta(`${st.label}　結果`);
+
+  const reasons = [];
+  if(pct<PASS_TOTAL) reasons.push(`総得点の正答率が${PASS_TOTAL}%に届いていません`);
+  rows.filter(r=>!r.ok).forEach(r=>reasons.push(`${SUBJ[r.s].name}が最低基準（${SUBJ[r.s].min}%）を下回っています`));
+  if(kinkiHits) reasons.push(`禁忌肢を${kinkiHits}つ選んでいます`);
+
+  app.innerHTML = `
+  <div class="card">
+    ${timeUp?'<p class="note">制限時間になったので、ここまでの解答で採点しました。</p>':""}
+    <div class="score"><span class="big">${correct} / ${total}</span><span class="muted">正答率 ${pct}%</span>
+      ${isMock?`<span class="verdict ${pass?"pass":"fail"}">${pass?"合格ライン到達（目安）":"合格ラインに未到達"}</span>`:""}</div>
+    ${isMock && !pass ? `<ul class="small" style="margin:12px 0 0;padding-left:1.2em">${reasons.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
+    <p class="muted" style="margin-top:12px">判定の目安: 総得点の正答率${PASS_TOTAL}%以上（本番は70〜80%程度を想定）、科目別の最低基準をすべて満たし、禁忌肢を選んでいないこと。本番では禁忌肢を「一定数以上」選ぶと不合格で、その数は公表されていません。</p>
+  </div>
+  <div class="card">
+    <h3>科目別の正答率</h3>
+    <table>
+      <thead><tr><th>科目</th><th class="num">正答</th><th class="num">正答率</th><th style="width:34%">（縦線は最低基準）</th><th></th></tr></thead>
+      <tbody>${rows.map(r=>`<tr>
+        <td>${chip(r.s)}</td><td class="num">${r.c} / ${r.n}</td><td class="num">${r.p}%</td>
+        <td><div class="bar" role="img" aria-label="正答率${r.p}%、最低基準${SUBJ[r.s].min}%"><i style="width:${r.p}%;background:var(--${r.s})"></i><b style="left:${SUBJ[r.s].min}%"></b></div></td>
+        <td><span class="pill ${r.ok?"ok":"ng"}">${r.ok?"基準以上":"基準未満"}</span></td></tr>`).join("")}</tbody>
+    </table>
+    ${items.some(x=>x.q.k!==undefined)?`<p class="small" style="margin:12px 0 0">禁忌肢の選択: <strong>${kinkiHits}</strong> 問</p>`:""}
+  </div>
+  <div class="row" style="margin-bottom:16px">
+    <button class="btn" id="retry-wrong" ${items.some(x=>x.picked!==x.q.a)?"":"disabled"}>間違えた問題を解き直す</button>
+    <button class="btn ghost" id="to-home">トップに戻る</button>
+  </div>
+  <div class="card">
+    <h3>解答と解説</h3>
+    ${items.map((x,k)=>{
+      const q=x.q, ok=x.picked===q.a, kinki=q.k!==undefined&&x.picked===q.k;
+      const my = x.picked===null ? "未解答" : `${NO[x.order.indexOf(x.picked)]} ${q.c[x.picked]}`;
+      return `<details class="review" ${!ok&&isMock?"":""}>
+        <summary><span class="mark ${ok?"ok":"ng"}">${ok?"○":"×"}</span>${chip(q.s)}<span>問${k+1}</span><span class="muted small">${esc(q.t)}</span>${kinki?'<span class="pill ng">禁忌肢</span>':""}</summary>
+        <div class="body">
+          <p style="white-space:pre-wrap">${esc(q.q)}</p>
+          <p class="small">あなたの解答: ${esc(my)}<br>正答: ${NO[x.order.indexOf(q.a)]} ${esc(q.c[q.a])}${q.k!==undefined?`<br>禁忌肢: ${NO[x.order.indexOf(q.k)]} ${esc(q.c[q.k])}`:""}</p>
+          <p>${esc(q.e)}</p>
+          <div class="ref">根拠: ${esc(q.r)}</div>
+        </div></details>`;}).join("")}
+  </div>`;
+  document.getElementById("to-home").addEventListener("click",home);
+  document.getElementById("retry-wrong").addEventListener("click",()=>{
+    start("practice", shuffle(items.filter(x=>x.picked!==x.q.a).map(x=>x.q)), "間違えた問題");
+  });
+  window.scrollTo(0,0);
+}
+
+document.getElementById("home-link").addEventListener("click",()=>{
+  if(state && state.mode==="mock" && !confirm("模擬試験を中断してトップに戻りますか？")) return;
+  home();
+});
+home();
+})();
+</script>
+</body>
+</html>
